@@ -19,18 +19,18 @@ const ReadMoreText: React.FC<ReadMoreTextProps> = ({ htmlContent, readMore = fal
   const buttonAlignment = centerButton ? "justify-center lg:justify-start" : "justify-start";
 
   useEffect(() => {
-    if (contentRef.current) {
-      if (initialHeight == "auto") {
-        setInitialHeight(contentRef.current.offsetHeight);
-      }
+    if (!readMore || !contentRef.current) return;
 
-      const fullHeight = contentRef.current.scrollHeight;
-      setHeight(isExpanded ? fullHeight : initialHeight);
-
-      const rect = contentRef.current.getBoundingClientRect();
-      setElementYPosition(rect.top + window.scrollY);
+    if (initialHeight == "auto") {
+      setInitialHeight(contentRef.current.offsetHeight);
     }
-  }, [isExpanded, htmlContent]);
+
+    const fullHeight = contentRef.current.scrollHeight;
+    setHeight(isExpanded ? fullHeight : initialHeight);
+
+    const rect = contentRef.current.getBoundingClientRect();
+    setElementYPosition(rect.top + window.scrollY);
+  }, [isExpanded, htmlContent, readMore, initialHeight]);
 
   const toggleReadMore = () => {
     if (isExpanded && elementYPosition != null) {
@@ -45,6 +45,12 @@ const ReadMoreText: React.FC<ReadMoreTextProps> = ({ htmlContent, readMore = fal
     setIsExpanded(!isExpanded);
   };
 
+  if (!readMore) {
+    return (
+      <div className="containerContent" dangerouslySetInnerHTML={{ __html: htmlContent }} />
+    );
+  }
+
   return (
     <div className="flex flex-col gap-4 justify-start">
       <div
@@ -53,11 +59,9 @@ const ReadMoreText: React.FC<ReadMoreTextProps> = ({ htmlContent, readMore = fal
         style={{ height }}
         dangerouslySetInnerHTML={{ __html: htmlContent }}
       />
-      {readMore && (
-        <div className={`flex ${buttonAlignment}`}>
-          <BtnCallToAction content={isExpanded ? "Ler Menos" : "Ler Mais"} color={color} onClick={toggleReadMore} />
-        </div>
-      )}
+      <div className={`flex ${buttonAlignment}`}>
+        <BtnCallToAction content={isExpanded ? "Ler Menos" : "Ler Mais"} color={color} onClick={toggleReadMore} />
+      </div>
     </div>
   );
 };

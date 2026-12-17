@@ -127,7 +127,7 @@ function InfoSection({
           )}
 
           <div
-            className={`flex flex-col justify-center flex-1 pb-12 pt-12 gap-6 ${paddingClass} ${imageMidFullContainer ? "fb_container mx-auto p-0 sm:px-8" : ""}`}
+            className={`flex flex-col justify-center flex-1 pb-12 pt-12 ${ctaLink && !readMore ? "gap-4" : "gap-6"} ${paddingClass} ${imageMidFullContainer ? "fb_container mx-auto p-0 sm:px-8" : ""}`}
           >
             <div>
               {badge && color == "fb_green_button" && (
@@ -147,7 +147,7 @@ function InfoSection({
                 <BtnCallToAction
                   ctaLink={ctaLink}
                   target={ctaTarget}
-                  content={readMore ? "Leia mais" : contentButton}
+                  content={contentButton}
                   color={color}
                   classCssForBTN={classCssForBTN}
                 />
