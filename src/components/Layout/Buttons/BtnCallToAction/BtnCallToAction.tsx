@@ -34,6 +34,7 @@ export default function BtnCallToAction({
   let bg;
   let bgHover;
   let border;
+  let focusRing = "";
 
   if (color == "white") {
     text = "text-fb_blue_button";
@@ -49,10 +50,12 @@ export default function BtnCallToAction({
     border = "border-fb_blue_button";
   } else if (color == "fb_green_button") {
     text = "text-white";
-    textHover = "hover:text-fb_green_button";
+    textHover = "hover:text-fb_green_button focus-visible:text-fb_green_button";
     bg = "bg-fb_green_button";
-    bgHover = "hover:bg-white";
+    bgHover = "hover:bg-white focus-visible:bg-white";
     border = "border-fb_green_button";
+    focusRing =
+      "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fb_green_button";
   }
 
   let iconBtn;
@@ -70,7 +73,7 @@ export default function BtnCallToAction({
           href={ctaLink}
           target={target}
           className={cn([
-            `${text} ${textHover} ${bg} ${bgHover} ${border} group btn-container inline-flex items-center gap-4 py-3 px-4 rounded text-base font-semibold uppercase border border-solid transition-all duration-300`,
+            `${text} ${textHover} ${bg} ${bgHover} ${border} ${focusRing} group btn-container inline-flex items-center gap-4 py-3 px-4 rounded text-base font-semibold uppercase border border-solid transition-all duration-300`,
             `${classCssForBTN}`,
           ])}
         >
@@ -92,7 +95,7 @@ export default function BtnCallToAction({
       ) : (
         <button
           onClick={onClick}
-          className={`${text} ${textHover} ${bg} ${bgHover} ${border} group btn-container inline-flex items-center gap-4 py-3 px-4 rounded text-base font-semibold uppercase border border-solid transition-all duration-300`}
+          className={`${text} ${textHover} ${bg} ${bgHover} ${border} ${focusRing} group btn-container inline-flex items-center gap-4 py-3 px-4 rounded text-base font-semibold uppercase border border-solid transition-all duration-300`}
         >
           <span>{content}</span>
           {showIcon && (
