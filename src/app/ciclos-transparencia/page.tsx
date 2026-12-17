@@ -9,6 +9,7 @@ import EticaLegalidade from "@/public/images/transparencia/etica-legalidade.webp
 import EuReciclo from "@/public/images/transparencia/eu-reciclo.webp";
 import Lgpd from "@/public/images/transparencia/lgpd.webp";
 import ManAndDog from "@/public/images/transparencia/engrenagem-group.webp";
+import RelatorioSustentabilidade from "@/public/images/transparencia/relatorio-sustentabilidade.png";
 import TransparenciaEtica from "@/public/images/transparencia/transparencia-etica.webp";
 
 import InifiniteCarousel from "@/components/Layout/InfiniteCarousel/InfiniteCarousel";
@@ -94,6 +95,28 @@ export default function CiclosTransparencia() {
           color={"fb_green_button"}
           contentButton={"Ler Mais"}
           readMore={true}
+        />
+      </CardSection>
+
+      <CardSection>
+        <InfoSection
+          badge={"Prestação de contas"}
+          border={false}
+          reverseDesktop={true}
+          reverseMobile={false}
+          title={"Relatório de Sustentabilidade"}
+          content={
+            "<p>Conheça as iniciativas e os compromissos do <strong>Grupo Real</strong> com a <strong>sustentabilidade, a responsabilidade socioambiental e a transparência</strong> em suas operações.</p><p>O relatório completo está disponível para leitura e download em formato PDF.</p>"
+          }
+          imagePath={RelatorioSustentabilidade}
+          color={"fb_green_button"}
+          contentButton={"Baixar relatório em PDF"}
+          ctaLink={
+            "https://conteudo.realh.com.br/wp-content/uploads/2026/12/Grupo-Real-Relatorio-de-Sustentabilidade-2025.pdf"
+          }
+          ctaTarget={"_blank"}
+          classCssForBTN={"w-full sm:w-auto justify-center"}
+          readMore={false}
         />
       </CardSection>
 

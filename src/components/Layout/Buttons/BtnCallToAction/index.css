@@ -1,3 +1,4 @@
-.btn-container.bg-fb_green_button:hover img {
+.btn-container.bg-fb_green_button:hover img,
+.btn-container.bg-fb_green_button:focus-visible img {
   filter: invert(50%) sepia(100%) saturate(500%) hue-rotate(90deg);
 }
