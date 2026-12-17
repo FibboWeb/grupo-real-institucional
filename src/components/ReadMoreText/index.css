@@ -9,6 +9,10 @@
   margin-bottom: 20px;
 }
 
+.containerContent p:last-child {
+  margin-bottom: 0;
+}
+
 .containerContent ul,
 .containerContent ol {
   margin-left: 20px;

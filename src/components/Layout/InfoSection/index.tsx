@@ -20,6 +20,8 @@ interface InfoSectionProps {
   contentButton?: string;
   centerButton?: boolean;
   readMore?: boolean;
+  ctaTarget?: string;
+  classCssForBTN?: string;
 }
 
 /**
@@ -80,6 +82,8 @@ function InfoSection({
   contentButton = "Leia mais",
   centerButton = false,
   readMore = false,
+  ctaTarget,
+  classCssForBTN,
 }: InfoSectionProps) {
   const MobileClass = reverseMobile ? "flex-col" : "flex-col-reverse";
   const desktopClass = reverseDesktop ? "sm:flex-row" : "sm:flex-row-reverse";
@@ -123,7 +127,7 @@ function InfoSection({
           )}
 
           <div
-            className={`flex flex-col justify-center flex-1 pb-12 pt-12 gap-6 ${paddingClass} ${imageMidFullContainer ? "fb_container mx-auto p-0 sm:px-8" : ""}`}
+            className={`flex flex-col justify-center flex-1 pb-12 pt-12 ${ctaLink && !readMore ? "gap-4" : "gap-6"} ${paddingClass} ${imageMidFullContainer ? "fb_container mx-auto p-0 sm:px-8" : ""}`}
           >
             <div>
               {badge && color == "fb_green_button" && (
@@ -140,7 +144,13 @@ function InfoSection({
             </div>
             {ctaLink && !readMore && (
               <div className={`flex ${buttonAlignment}`}>
-                <BtnCallToAction ctaLink={ctaLink} content={readMore ? "Leia mais" : contentButton} color={color} />
+                <BtnCallToAction
+                  ctaLink={ctaLink}
+                  target={ctaTarget}
+                  content={contentButton}
+                  color={color}
+                  classCssForBTN={classCssForBTN}
+                />
               </div>
             )}
           </div>
