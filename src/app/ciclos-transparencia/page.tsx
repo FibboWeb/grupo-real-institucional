@@ -98,7 +98,7 @@ export default function CiclosTransparencia() {
         />
       </CardSection>
 
-      <CardSection>
+      {/* <CardSection>
         <InfoSection
           badge={"Prestação de contas"}
           border={false}
@@ -118,7 +118,7 @@ export default function CiclosTransparencia() {
           classCssForBTN={"w-full sm:w-auto justify-center"}
           readMore={false}
         />
-      </CardSection>
+      </CardSection> */}
 
       <FeatureSection
         backgroundClass="bg-green-featured"
