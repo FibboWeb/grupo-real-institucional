@@ -98,7 +98,7 @@ export default function CiclosTransparencia() {
         />
       </CardSection>
 
-      {/* <CardSection>
+      <CardSection>
         <InfoSection
           badge={"Prestação de contas"}
           border={false}
@@ -112,13 +112,13 @@ export default function CiclosTransparencia() {
           color={"fb_green_button"}
           contentButton={"Baixar relatório em PDF"}
           ctaLink={
-            "https://conteudo.realh.com.br/wp-content/uploads/2026/12/Grupo-Real-Relatorio-de-Sustentabilidade-2025.pdf"
+            "https://conteudo.realh.com.br/wp-content/uploads/2026/12/Grupo-Real-Relatorio-de-Sustentabilidade-2025-1.pdf"
           }
           ctaTarget={"_blank"}
           classCssForBTN={"w-full sm:w-auto justify-center"}
           readMore={false}
         />
-      </CardSection> */}
+      </CardSection>
 
       <FeatureSection
         backgroundClass="bg-green-featured"
